@@ -22,6 +22,7 @@ export type Database = {
           saldo_anterior: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ano?: number
           id?: string
@@ -49,6 +50,7 @@ export type Database = {
           value_fipe: number | null
           value_market: number
         }
+        ComputedFields: never
         Insert: {
           asset_group: string
           created_at?: string
@@ -83,6 +85,7 @@ export type Database = {
           user_email: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -119,6 +122,7 @@ export type Database = {
           transaction_id: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -167,6 +171,7 @@ export type Database = {
           notes: string | null
           ref_date: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -200,6 +205,7 @@ export type Database = {
           transaction_id: string | null
           user_email: string | null
         }
+        ComputedFields: never
         Insert: {
           cheque_id: string
           created_at?: string
@@ -277,6 +283,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           bank: string
@@ -375,6 +382,7 @@ export type Database = {
           saldo_banco: number
           saldo_sistema: number
         }
+        ComputedFields: never
         Insert: {
           ajuste_transaction_id?: string | null
           conta_id: string
@@ -419,6 +427,7 @@ export type Database = {
           saldo_abertura: number
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           banco?: string | null
@@ -451,6 +460,7 @@ export type Database = {
           name: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -476,6 +486,7 @@ export type Database = {
           responsible: string | null
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -500,6 +511,7 @@ export type Database = {
           fechado_por: string | null
           month: string
         }
+        ComputedFields: never
         Insert: {
           fechado_em?: string
           fechado_por?: string | null
@@ -518,6 +530,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -548,6 +561,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           attachment_name?: string | null
           attachment_url?: string | null
@@ -611,6 +625,7 @@ export type Database = {
           total_installments: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           auto_debit?: boolean
           bank_account?: string | null
@@ -662,6 +677,7 @@ export type Database = {
           valor_anterior: number
           valor_novo: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           descricao_anterior?: string | null
@@ -708,6 +724,7 @@ export type Database = {
           status: string | null
           valor: number | null
         }
+        ComputedFields: never
         Insert: {
           area?: string | null
           atualizado_em?: string
@@ -744,6 +761,7 @@ export type Database = {
           total_debt: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           detail?: Json | null
@@ -780,6 +798,7 @@ export type Database = {
           status: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -825,6 +844,7 @@ export type Database = {
           updated_at: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string | null
           area?: string | null
@@ -886,6 +906,7 @@ export type Database = {
           reversed: boolean
           transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -946,6 +967,7 @@ export type Database = {
           type: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           cheque_legacy?: boolean
           created_at?: string
@@ -991,6 +1013,7 @@ export type Database = {
           texto_contem: string
           tipo: string
         }
+        ComputedFields: never
         Insert: {
           categoria: string
           categoria_origem?: string | null
@@ -1025,6 +1048,7 @@ export type Database = {
           name: string
           path: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1057,6 +1081,7 @@ export type Database = {
           invoice_id: string
           os_number: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -1097,6 +1122,7 @@ export type Database = {
           invoice_id: string
           transaction_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -1163,7 +1189,9 @@ export type Database = {
           service_description: string
           status: string
           updated_at: string
+          service_invoice_net: number | null
         }
+        ComputedFields: "service_invoice_net"
         Insert: {
           cofins_rate?: number
           cofins_withheld?: boolean
@@ -1249,6 +1277,7 @@ export type Database = {
           old_quantity: number
           stock_item_id: string
         }
+        ComputedFields: never
         Insert: {
           changed_at?: string
           changed_by?: string | null
@@ -1285,6 +1314,7 @@ export type Database = {
           unit_value: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1327,6 +1357,7 @@ export type Database = {
           type: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           absorvido_conciliacao?: boolean
           categoria_original?: string | null
@@ -1385,6 +1416,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -1420,7 +1452,7 @@ export type Database = {
         Args: { _data?: Json; _date: string; _id: string }
         Returns: string
       }
-      cheque_admin: { Args: never; Returns: undefined }
+      cheque_admin: { Args: Record<PropertyKey, never>; Returns: undefined }
       create_cheque: { Args: { _data: Json }; Returns: string }
       delete_wallet_cheque: {
         Args: { _expected_updated_at: string; _id: string; _reason: string }
@@ -1454,7 +1486,7 @@ export type Database = {
         Returns: boolean
       }
       lancamentos_pos_conciliacao: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           ajuste_id: string
           conc_data: string
@@ -1479,7 +1511,7 @@ export type Database = {
         Returns: string
       }
       list_service_receipts: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           amount: number
           date: string
@@ -1511,7 +1543,10 @@ export type Database = {
         Returns: string
       }
       reabrir_mes: { Args: { _month: string }; Returns: undefined }
-      recalcular_ajuste_conciliacao: { Args: never; Returns: number }
+      recalcular_ajuste_conciliacao: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       search_service_receipts: {
         Args: { _search: string }
         Returns: {
@@ -1523,7 +1558,12 @@ export type Database = {
         }[]
       }
       service_invoice_net: {
-        Args: { i: Database["public"]["Tables"]["service_invoices"]["Row"] }
+        Args: {
+          i: Omit<
+            Database["public"]["Tables"]["service_invoices"]["Row"],
+            Database["public"]["Tables"]["service_invoices"]["ComputedFields"]
+          >
+        }
         Returns: number
       }
       set_cheque_photo: {
