@@ -1,6 +1,7 @@
 import type { Tables } from "@/integrations/supabase/types";
 
-export type ServiceInvoice = Tables<"service_invoices">;
+// select("*") returns stored columns, not opt-in PostgREST computed fields.
+export type ServiceInvoice = Omit<Tables<"service_invoices">, "service_invoice_net">;
 export type ServiceInvoiceDraft = Omit<ServiceInvoice, "id" | "created_at" | "updated_at" | "created_by">;
 export interface ServiceReceipt { id: string; invoice_id: string; transaction_id: string; amount: number; date: string; description: string }
 const round = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
