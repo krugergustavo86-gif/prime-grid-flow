@@ -17,21 +17,7 @@ interface SettingsFormProps {
 }
 
 export function SettingsForm({ config, onConfigChange, onClear }: SettingsFormProps) {
-  const [saldo, setSaldo] = useState(config.saldoAnterior.toFixed(2).replace(".", ","));
-  const [ano, setAno] = useState(String(config.ano));
   const [socios, setSocios] = useState(String(config.numSocios));
-
-  const handleSaldoBlur = () => {
-    const value = parseFloat(saldo.replace(/[^\d,]/g, "").replace(",", ".")) || 0;
-    onConfigChange({ ...config, saldoAnterior: value });
-    toast.success("Saldo anterior atualizado");
-  };
-
-  const handleAnoBlur = () => {
-    const value = parseInt(ano) || 2026;
-    onConfigChange({ ...config, ano: value });
-    toast.success("Ano de referência atualizado");
-  };
 
   const handleSociosBlur = () => {
     const value = parseInt(socios) || 4;
@@ -44,12 +30,8 @@ export function SettingsForm({ config, onConfigChange, onClear }: SettingsFormPr
       <div className="bg-card rounded-lg border p-6 space-y-4">
         <h3 className="font-semibold text-foreground">Módulo de Caixa</h3>
         <div>
-          <Label>Saldo restante de {config.ano - 1} (R$)</Label>
-          <Input className="mt-1 tabular-nums" value={saldo} onChange={(e) => setSaldo(e.target.value)} onBlur={handleSaldoBlur} />
-        </div>
-        <div>
-          <Label>Ano de referência</Label>
-          <Input className="mt-1" type="number" value={ano} onChange={(e) => setAno(e.target.value)} onBlur={handleAnoBlur} />
+          <Label>Saldo-base histórico (R$)</Label>
+          <Input aria-label="Saldo-base histórico" className="mt-1 tabular-nums" value={config.saldoAnterior.toFixed(2).replace(".", ",")} readOnly />
         </div>
       </div>
 

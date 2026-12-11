@@ -8,14 +8,15 @@ interface KPICardsProps {
   totalSaidas: number;
   acumuladoAno: number;
   caixaNota?: string;
+  year: number;
 }
 
-function KPICardsInner({ caixaAtual, totalEntradas, totalSaidas, acumuladoAno, caixaNota }: KPICardsProps) {
+function KPICardsInner({ caixaAtual, totalEntradas, totalSaidas, acumuladoAno, caixaNota, year }: KPICardsProps) {
   const cards = [
     { label: "CAIXA ATUAL", value: caixaAtual, icon: Wallet, accent: "text-primary", note: caixaNota },
-    { label: "TOTAL ENTRADAS 2026", value: totalEntradas, icon: TrendingUp, accent: "text-chart-entrada" },
-    { label: "TOTAL SAÍDAS 2026", value: totalSaidas, icon: TrendingDown, accent: "text-chart-saida" },
-    { label: "ACUMULADO 2026", value: acumuladoAno, icon: DollarSign, accent: acumuladoAno >= 0 ? "text-chart-entrada" : "text-chart-saida" },
+    { label: `TOTAL ENTRADAS ${year}`, value: totalEntradas, icon: TrendingUp, accent: "text-chart-entrada" },
+    { label: `TOTAL SAÍDAS ${year}`, value: totalSaidas, icon: TrendingDown, accent: "text-chart-saida" },
+    { label: `ACUMULADO ${year}`, value: acumuladoAno, icon: DollarSign, accent: acumuladoAno >= 0 ? "text-chart-entrada" : "text-chart-saida" },
   ];
 
   return (

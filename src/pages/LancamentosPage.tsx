@@ -5,6 +5,8 @@ import { useAutoTransactions } from "@/hooks/useAutoTransactions";
 import { useAuth } from "@/hooks/useAuth";
 import { Header } from "@/components/layout/Header";
 import { MonthSelector } from "@/components/lancamentos/MonthSelector";
+import { YearSelector } from "@/components/lancamentos/YearSelector";
+import { financialCalendar } from "@/utils/financialCalendar";
 import { MonthSummaryCards } from "@/components/lancamentos/MonthSummaryCards";
 import { DonutCharts } from "@/components/lancamentos/DonutCharts";
 import { TransactionTable } from "@/components/lancamentos/TransactionTable";
@@ -20,16 +22,16 @@ import { toast } from "sonner";
 import { Transaction } from "@/types";
 
 export default function LancamentosPage() {
-  const currentMonthNum = String(new Date().getMonth() + 1).padStart(2, "0");
+  const currentMonthNum = financialCalendar().month;
   const [selectedMonth, setSelectedMonth] = useState(currentMonthNum);
   const [modalOpen, setModalOpen] = useState(false);
   const [editTx, setEditTx] = useState<Transaction | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const { canManageLancamentos, isGerencia } = useAuth();
 
-  const { addTransaction, updateTransaction, deleteTransaction, getTransactionsByMonth, config } = useTransactions();
+  const { transactions, selectedYear, setSelectedYear, addTransaction, updateTransaction, deleteTransaction, getTransactionsByMonth } = useTransactions();
   const monthTxns = getTransactionsByMonth(selectedMonth);
-  const { entradas, saidas, balanco, isLocked } = useMonthSummary(monthTxns, selectedMonth, config.ano);
+  const { entradas, saidas, balanco, isLocked } = useMonthSummary(monthTxns, selectedMonth, selectedYear);
   const { autoTxns, loading: autoLoading, reverseAutoTransaction } = useAutoTransactions();
 
   const readOnly = isGerencia || (!canManageLancamentos);
@@ -84,7 +86,8 @@ export default function LancamentosPage() {
 
 
           <TabsContent value="lancamentos" className="space-y-4 mt-4">
-            <MonthSelector selectedMonth={selectedMonth} onSelect={setSelectedMonth} year={config.ano} />
+            <YearSelector year={selectedYear} onSelect={setSelectedYear} transactions={transactions} />
+            <MonthSelector selectedMonth={selectedMonth} onSelect={setSelectedMonth} year={selectedYear} />
             <MonthSummaryCards entradas={entradas} saidas={saidas} balanco={balanco} />
             <PeopleExpenseTotal transactions={monthTxns} />
             <DonutCharts transactions={monthTxns} />

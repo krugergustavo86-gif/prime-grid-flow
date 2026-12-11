@@ -1,3 +1,8 @@
+# Navegação anual segura
+- [x] Abrir o ano corrente automaticamente e permitir consulta individual de anos em Lançamentos, Dashboard, Resumo e fechamento mensal.
+- [x] Calcular o saldo inicial anual sem modificar o saldo-base histórico, contas, lançamentos ou fotos.
+- [x] Validar 96 testes, virada em Brasília, histórico, lançamentos atrasados, consultas independentes e prévia autenticada desktop/mobile; sem publicação. Caixa inalterado pela troca de ano; saída real simultânea Flor da terra R$ 2.000 identificada, checksum dos lançamentos anteriores e fotos preservados.
+
 # Simplificação mensal e Operação/OS
 - [x] Simplificar Conciliação com conferência mensal por conta, diferenças e histórico, preservando as operações financeiras existentes; sem publicar.
 - [x] Reduzir Operação/OS a quatro indicadores, recolher detalhes e separar OS zero das médias financeiras; sem publicar.

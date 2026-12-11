@@ -62,3 +62,9 @@ export function computeMonthlyTotals(txns: Transaction[]): Record<string, MonthT
   for (const k of Object.keys(groups)) out[k] = sumTotals(groups[k]);
   return out;
 }
+
+/** Derived annual opening only; never pass this value to the all-history account ledger. */
+export function openingBalanceForYear(txns: Transaction[], historicalBase: number, year: number): number {
+  const beforeYear = txns.filter(t => t.date < `${year}-01-01`);
+  return round2(historicalBase + sumTotals(beforeYear).balanco);
+}

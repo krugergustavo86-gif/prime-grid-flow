@@ -15,13 +15,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { dataConferencia, saldoDigitado } from "@/utils/conferenciaMensal";
 import { Lock, Unlock } from "lucide-react";
 import { toast } from "sonner";
+import { YearSelector } from "@/components/lancamentos/YearSelector";
 
 const today = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
 
 export default function ConciliacaoPage() {
   const { isAdmin, canManageLancamentos } = useAuth();
   const canEdit = isAdmin || canManageLancamentos;
-  const { transactions, config, loading } = useTransactions();
+  const { transactions, config, loading, selectedYear, setSelectedYear } = useTransactions();
   const { contas, reload } = useTodasContas();
   useLockedMonthsVersion();
   const [data, setData] = useState(today());
@@ -92,7 +93,7 @@ export default function ConciliacaoPage() {
 
   // Fechamento mensal
   const locked = new Set(getLockedMonthKeys());
-  const months = MONTH_LABELS.map((label, i) => ({ key: `${String(i + 1).padStart(2, "0")}/${config.ano}`, label }));
+  const months = MONTH_LABELS.map((label, i) => ({ key: `${String(i + 1).padStart(2, "0")}/${selectedYear}`, label }));
   const fechar = async (k: string) => {
     const { error } = await supabase.rpc("fechar_mes", { _month: k });
     if (error) { toast.error(error.message); return; }
@@ -189,7 +190,10 @@ export default function ConciliacaoPage() {
         </div>
         {verHistorico && <div className="overflow-x-auto"><table className="w-full text-sm"><thead><tr className="border-b text-left"><th className="p-3">Data</th><th className="p-3">Conta</th><th className="p-3 text-right">Sistema registrado</th><th className="p-3 text-right">Banco registrado</th><th className="p-3 text-right">Diferença registrada</th></tr></thead><tbody>{historico.map(r => <tr key={r.id} className="border-b"><td className="p-3 whitespace-nowrap">{formatDateBR(r.data)}</td><td className="p-3">{contas.find(c => c.id === r.conta_id)?.nome ?? "Conta do histórico"}</td><td className="p-3 text-right tabular-nums whitespace-nowrap">{formatCurrency(r.saldo_sistema)}</td><td className="p-3 text-right tabular-nums whitespace-nowrap">{formatCurrency(r.saldo_banco)}</td><td className="p-3 text-right tabular-nums whitespace-nowrap">{formatCurrency(r.diferenca)}</td></tr>)}</tbody></table>{!historico.length && <p className="text-sm text-muted-foreground p-3">Nenhuma conferência registrada.</p>}</div>}
         {verFechamento && <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">Fechamento mensal {config.ano}</h2>
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Fechamento mensal {selectedYear}</h2>
+            <YearSelector year={selectedYear} onSelect={setSelectedYear} transactions={transactions} />
+          </div>
           <p className="text-xs text-muted-foreground mb-3">O mês só fecha com diferença zero em todas as contas (conciliação na data final do mês ou depois). Só Admin reabre.</p>
           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
             {months.map(m => {

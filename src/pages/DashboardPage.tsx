@@ -16,6 +16,7 @@ import { CustoOperacionalCards } from "@/components/dashboard/CustoOperacionalCa
 import { CustoInicioMes } from "@/components/dashboard/CustoInicioMes";
 import { OperacaoOS } from "@/components/dashboard/OperacaoOS";
 import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
+import { YearSelector } from "@/components/lancamentos/YearSelector";
 
 const CHART_COLORS = [
   "hsl(219, 52%, 25%)", "hsl(162, 76%, 24%)", "hsl(222, 45%, 37%)",
@@ -23,8 +24,8 @@ const CHART_COLORS = [
 ];
 
 export default function DashboardPage() {
-  const { transactions, config, loading } = useTransactions();
-  const { months, totalEntradas, totalSaidas, acumuladoAno } = useAnnualSummary(transactions, config.saldoAnterior, config.ano);
+  const { transactions, config, loading, selectedYear, setSelectedYear } = useTransactions();
+  const { months, totalEntradas, totalSaidas, acumuladoAno, saldoInicialAno } = useAnnualSummary(transactions, config.saldoAnterior, selectedYear);
   const { caixaAtual, caixaNota, patrimony, kpis } = usePosicaoPatrimonial(transactions, config);
 
   const currentMonth = String(new Date().getMonth() + 1).padStart(2, "0");
@@ -88,8 +89,11 @@ export default function DashboardPage() {
         <OperacaoOS transactions={transactions} />
         {/* Bloco 1 — Caixa */}
         <div>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground mb-3">Módulo de Caixa</h2>
-          <KPICards caixaAtual={caixaAtual} totalEntradas={totalEntradas} totalSaidas={totalSaidas} acumuladoAno={acumuladoAno} caixaNota={caixaNota} />
+          <div className="flex items-center justify-between gap-3 mb-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Movimento anual · {selectedYear}</h2>
+            <YearSelector year={selectedYear} onSelect={setSelectedYear} transactions={transactions} />
+          </div>
+          <KPICards year={selectedYear} caixaAtual={caixaAtual} totalEntradas={totalEntradas} totalSaidas={totalSaidas} acumuladoAno={acumuladoAno} caixaNota={caixaNota} />
           <div className="bg-card rounded-lg border p-4 mt-4 animate-fade-in">
             <div className="flex items-center gap-2 mb-2">
               <Users className="h-4 w-4 text-chart-saida" />
@@ -104,7 +108,7 @@ export default function DashboardPage() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <BarChartMensal months={months} />
-          <LineChartCaixa months={months} saldoAnterior={config.saldoAnterior} />
+          <LineChartCaixa months={months} saldoAnterior={saldoInicialAno} />
         </div>
 
         {/* Bloco 2 — Patrimônio */}

@@ -2,14 +2,15 @@ import { useMemo } from "react";
 import { Transaction, MonthSummary } from "@/types";
 import { isMonthLocked, useLockedMonthsVersion } from "@/utils/lockedMonths";
 import { MONTH_LABELS } from "@/utils/formatters";
-import { computeMonthlyTotals, toMonthKey } from "@/utils/monthlyTotals";
+import { computeMonthlyTotals, openingBalanceForYear, toMonthKey } from "@/utils/monthlyTotals";
 
 export function useAnnualSummary(transactions: Transaction[], saldoAnterior: number, ano: number) {
   const lv = useLockedMonthsVersion();
   return useMemo(() => {
     const totals = computeMonthlyTotals(transactions);
     const months: MonthSummary[] = [];
-    let acumulado = saldoAnterior;
+    const saldoInicialAno = openingBalanceForYear(transactions, saldoAnterior, ano);
+    let acumulado = saldoInicialAno;
 
     for (let i = 0; i < 12; i++) {
       const monthNum = String(i + 1).padStart(2, "0");
@@ -32,8 +33,8 @@ export function useAnnualSummary(transactions: Transaction[], saldoAnterior: num
     const totalEntradas = months.reduce((s, m) => s + m.entradas, 0);
     const totalSaidas = months.reduce((s, m) => s + m.saidas, 0);
     const acumuladoAno = months.reduce((s, m) => s + m.balanco, 0);
-    const caixaAtual = saldoAnterior + acumuladoAno;
+    const caixaAtual = Math.round((saldoInicialAno + acumuladoAno) * 100) / 100;
 
-    return { months, totalEntradas, totalSaidas, acumuladoAno, caixaAtual };
+    return { months, totalEntradas, totalSaidas, acumuladoAno, caixaAtual, saldoInicialAno };
   }, [transactions, saldoAnterior, ano, lv]);
 }

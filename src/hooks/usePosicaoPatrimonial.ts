@@ -3,10 +3,9 @@ import { Transaction, AppConfig } from "@/types";
 import { usePatrimony } from "@/hooks/usePatrimony";
 import { usePatrimonyKPIs } from "@/hooks/usePatrimonyKPIs";
 import { useStock } from "@/hooks/useStock";
-import { useAnnualSummary } from "@/hooks/useAnnualSummary";
 import { useCaixaContas } from "@/hooks/useCaixaContas";
 import { formatDateBR } from "@/utils/formatters";
-import { isOperational } from "@/utils/monthlyTotals";
+import { isOperational, sumTotals } from "@/utils/monthlyTotals";
 
 /** "DD/MM/YYYY" ou "YYYY-MM-DD" -> "YYYY-MM-DD" */
 function toISO(d?: string | null): string | null {
@@ -21,7 +20,7 @@ function toISO(d?: string | null): string | null {
  * Liquidez corrente e imediata. Caixa = soma dos saldos por conta.
  */
 export function usePosicaoPatrimonial(transactions: Transaction[], config: AppConfig) {
-  const { caixaAtual: caixaMeses } = useAnnualSummary(transactions, config.saldoAnterior, config.ano);
+  const caixaMeses = Math.round((config.saldoAnterior + sumTotals(transactions).balanco) * 100) / 100;
   const caixaContas = useCaixaContas(transactions, config.saldoAnterior);
   const caixaAtual = caixaContas.total ?? caixaMeses;
   const caixaNota = caixaContas.ultimaConciliacao

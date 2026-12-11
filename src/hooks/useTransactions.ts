@@ -9,12 +9,14 @@ import { useAppConfig } from "@/hooks/useAppConfig";
 import { toast } from "sonner";
 import { onQueryInvalidated } from "@/lib/queryClient";
 import { canonicalCategory } from "@/utils/categories";
+import { useFinancialYear } from "@/hooks/useFinancialYear";
 
 const TRANSACTIONS_PAGE_SIZE = 1000;
 const MAX_PAGES = 100;
 
 export function useTransactions() {
   const { config, setConfig, loading: configLoading } = useAppConfig();
+  const { selectedYear, setSelectedYear } = useFinancialYear();
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
   const lv = useLockedMonthsVersion();
@@ -155,16 +157,16 @@ export function useTransactions() {
   }, []);
 
   const getTransactionsByMonth = useCallback((monthNum: string) => {
-    return filterByMonth(transactions, monthNum, config.ano);
-  }, [transactions, config.ano]);
+    return filterByMonth(transactions, monthNum, selectedYear);
+  }, [transactions, selectedYear]);
 
   const isMonthLocked = useCallback((monthNum: string) => {
-    return isLockedFor(monthNum, config.ano);
+    return isLockedFor(monthNum, selectedYear);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config.ano, lv]);
+  }, [selectedYear, lv]);
 
   return {
-    transactions, config, setConfig, loading: loading || configLoading,
+    transactions, config, setConfig, selectedYear, setSelectedYear, loading: loading || configLoading,
     addTransaction, updateTransaction, deleteTransaction,
     getTransactionsByMonth, isMonthLocked,
   };

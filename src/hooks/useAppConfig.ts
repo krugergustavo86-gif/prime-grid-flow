@@ -41,7 +41,8 @@ export function useAppConfig() {
   }, []);
 
   const setConfig = useCallback(async (newConfig: AppConfig) => {
-    setConfigState(newConfig);
+    const preservedConfig = { ...config, numSocios: newConfig.numSocios };
+    setConfigState(preservedConfig);
 
     const { data: current, error: fetchError } = await supabase
       .from("app_config")
@@ -58,9 +59,7 @@ export function useAppConfig() {
     const { error } = await supabase
       .from("app_config")
       .update({
-        saldo_anterior: newConfig.saldoAnterior,
-        ano: newConfig.ano,
-        num_socios: newConfig.numSocios,
+        num_socios: preservedConfig.numSocios,
         updated_at: new Date().toISOString(),
       })
       .eq("id", current.id);
@@ -69,7 +68,7 @@ export function useAppConfig() {
       console.error("Failed to update config:", error);
       toast.error("Erro ao salvar configuração");
     }
-  }, []);
+  }, [config]);
 
   return { config, setConfig, loading };
 }

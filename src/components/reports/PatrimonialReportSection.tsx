@@ -24,7 +24,7 @@ interface Props {
 }
 
 export function PatrimonialReportSection({ periodo }: Props = {}) {
-  const { transactions, config } = useTransactions();
+  const { transactions, config, selectedYear } = useTransactions();
   const pos = usePosicaoPatrimonial(transactions, config);
   const { patrimony, kpis, stockTotal } = pos;
   const { assets, receivables, doubtfulCredits, loans, payables } = patrimony;
@@ -108,7 +108,7 @@ export function PatrimonialReportSection({ periodo }: Props = {}) {
   const debtRate = ativoTotal > 0 ? (passivoTotal / ativoTotal) * 100 : 0;
   const liquidez = pos.liquidezCorrente;
   const liquidezImediata = pos.liquidezImediata;
-  const per = periodo ?? { start: `${config.ano}-01-01`, end: `${config.ano}-12-31` };
+  const per = periodo ?? { start: `${selectedYear}-01-01`, end: `${selectedYear}-12-31` };
   const mo = margemOperacional(transactions, per.start, per.end);
   const margem = mo.margem;
   const fmtD = (d: string) => d.split("-").reverse().join("/");
